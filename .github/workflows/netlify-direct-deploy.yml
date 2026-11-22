@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/netlify-direct-deploy.yml
+      - netlify/functions/audio-transcribe-scheduler.mts
 
 permissions:
   contents: read
