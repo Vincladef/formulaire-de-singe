@@ -9,4 +9,6 @@ export default async function handler(){
   return Response.json({accepted:false},{status:503});
  }
 }
-export const config:Config={schedule:'*/5 * * * *'};
+// Recovery sweep only: user-requested transcriptions already trigger the worker immediately.
+// Avoid a 5-minute poll matching Neon's default idle-suspend interval.
+export const config:Config={schedule:'17 * * * *'};
